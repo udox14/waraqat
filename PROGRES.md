@@ -1,17 +1,18 @@
 # PROGRES Syarh al-Waraqat
 
 <!-- OTOMATIS:MULAI -->
-_Diperbarui build.py, 2026-12-05 12:36 WIB_
+_Diperbarui build.py, 2026-12-05 14:05 WIB_
 
-- Bahasan berterjemah: **0 / 46** · bersyarah: **0**
+- Bahasan berterjemah: **2 / 46** · bersyarah: **2**
 - Takhrij tercatat: 0
-- File syarah bahasan: (belum ada)
+- File syarah bahasan: B00: 2 bahasan
 <!-- OTOMATIS:SELESAI -->
 
 ## Posisi terakhir
 
-- Alat siap (2026-12-05). Belum ada bahasan yang disyarah.
-- Berikutnya: **sampel** `00-001` (pembuka, ashl dan far'), `00-003` (hukum tujuh: wajib dan sunnah), dan `syarah/00/kitab.json` (intro + bagan). Tunggu review Udox sebelum lanjut.
+- **Sampel selesai** (2026-12-05): `00-001` (*Pembuka Kitab, Pengertian Ashl, dan Far'*), `00-003` (*Hukum yang Tujuh: Wajib dan Sunnah*), dan `syarah/00/kitab.json` (`kn`, `id`, `intro`, `bg`; `ks`/`ms`/`lt` menyusul).
+- Semua sampel lulus `cek_mutu.py` (`TOTAL ISSUES: 0`) dan `build.py` tanpa GALAT (`dist/Syarh-al-Waraqat.html`).
+- **Berhenti di sini**: menunggu review dan persetujuan Udox atas gaya, kedalaman, format, SVG, dan `AMBANG` sebelum lanjut ke sisa Bab 0 (`00-002`, `00-004`–`00-008`, lalu `ks`/`ms`/`lt` di `00/kitab.json`).
 
 ## Keputusan Udox
 
@@ -26,8 +27,13 @@ _Diperbarui build.py, 2026-12-05 12:36 WIB_
 | Arab | Dipakai |
 |---|---|
 | أُصُوْلُ الْفِقْهِ | ushul fiqih |
+| الْأَصْلُ / الْفَرْعُ | ashl / far' |
+| الْمُرَكَّبُ الْإِضَافِيُّ | murakkab idhafi (susunan dua kata bersandar) |
 | الْوَاجِبُ / الْمَنْدُوْبُ / الْمُبَاحُ / الْمَحْظُوْرُ / الْمَكْرُوْهُ | wajib / sunnah (mandub) / mubah / haram (mahzhur) / makruh |
 | الصَّحِيْحُ / الْبَاطِلُ | sah / batal |
+| الْحُكْمُ التَّكْلِيْفِيُّ / الْحُكْمُ الْوَضْعِيُّ | hukum taklifi / hukum wadh'i |
+| الْجُزْئِيَّاتُ | juz'iyyat (rincian-rincian khusus) |
+| الْعَفْوُ | ampunan (al-'afwu) |
 | الْعِلْمُ / الظَّنُّ / الشَّكُّ / الْجَهْلُ | ilmu (yakin) / zhann (dugaan kuat) / syakk (ragu) / jahl (tidak tahu) |
 | الْعَامُّ / الْخَاصُّ / التَّخْصِيْصُ | 'amm / khash / takhshish |
 | الْمُجْمَلُ / الْمُبَيَّنُ / الظَّاهِرُ / الْمُؤَوَّلُ | mujmal / mubayyan / zhahir / mu'awwal |
@@ -40,7 +46,10 @@ _Diperbarui build.py, 2026-12-05 12:36 WIB_
 - Pembagian bahasan di `sumber/parse.py` (`KITAB`). Jangan diubah setelah ada bahasan yang disyarah tanpa izin Udox.
 - Tebakan matan: cakupan ±92% kata matan; batas sering meleset (lihat PANDUAN §3.2).
 - Jejak pembersihan sumber: "..." dari Shamela dibuang. Kalimat yang terasa terpotong dicatat di sini bila ditemukan.
+- Catatan sumber `00-001` (`mkor`): (1) riwayat matan al-Mahalli memakai `يُبْنَى` ("مَا يُبْنَى عَلَيْهِ غَيْرُهُ"), sedangkan matan rujukan memakai `بُنِيَ`; (2) ejaan hamzah di sumber tertulis `جُزْئَيْنِ` vs matan rujukan `جُزْأَيْنِ`; (3) kata `وَالْفِقْهُ` di ujung matan rujukan `00-001` sebenarnya pembuka matan `00-002` (catatan saat menggarap `00-002`: kata `وَالْفِقْهُ` di awal `00-002` adalah matan meski tidak muncul di matan rujukan `00-002`, nanti dicatat di `mkor` `00-002`).
+- Catatan sumber `00-003` (`kor`): salah ketik sumber `جزيئات` (hamzah setelah ya') diperbaiki menjadi `جُزْئِيَّاتِ` (`جزئيات`).
 
 ## Log
 
 - 2026-12-05: Alat dibuat (parse, ambil, cek_mutu, build, template, style, PANDUAN, AGENTS, PROMPT-GEMINI). 16 bab, 46 bahasan, 21.470 huruf Arab.
+- 2026-12-05: Sampel selesai (`00-001`, `00-003`, dan `syarah/00/kitab.json` tahap awal: `intro` + `bg`). Lulus `cek_mutu.py` (0 issues) dan `build.py` (0 galat). Menunggu review Udox.
