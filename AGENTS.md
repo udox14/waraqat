@@ -27,3 +27,4 @@ Melengkapi `PANDUAN.md` dan `PROGRES.md` (ketiganya wajib dibaca di awal sesi). 
 - Mufradat `mf`: `<table><tr><th>Lafaz</th><th>Arti</th><th>Keterangan</th></tr>…`, tanpa `<thead>/<tbody>`; `mfn` = jumlah baris.
 - Contoh **banyak dan beragam**; tiap contoh punya kasus dan terapan kaidah.
 - SVG: **kreatif dan ilustratif, bukan kotak-kotak** (PANDUAN §9). Hanya kelas `sv-*`, tanpa `#hex`. Larangan `<a href="#…">`.
+- Bila Playwright tersedia: `python3 cek_svg.py <bahasan>` → `SVG bermasalah: 0` (cek tabrakan teks/garis di lebar ponsel).
