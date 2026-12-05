@@ -1,18 +1,17 @@
 # PROGRES Syarh al-Waraqat
 
 <!-- OTOMATIS:MULAI -->
-_Diperbarui build.py, 2026-12-05 14:05 WIB_
+_Diperbarui build.py, 2026-12-05 15:40 WIB_
 
-- Bahasan berterjemah: **2 / 46** · bersyarah: **2**
-- Takhrij tercatat: 0
-- File syarah bahasan: B00: 2 bahasan
+- Bahasan berterjemah: **46 / 46** · bersyarah: **46**
+- Takhrij tercatat: 34
+- File syarah bahasan: B00: 8 bahasan, B01: 3 bahasan, B02: 4 bahasan, B03: 1 bahasan, B04: 5 bahasan, B05: 2 bahasan, B06: 2 bahasan, B07: 3 bahasan, B08: 3 bahasan, B09: 2 bahasan, B10: 3 bahasan, B11: 3 bahasan, B12: 2 bahasan, B13: 1 bahasan, B14: 2 bahasan, B15: 2 bahasan
 <!-- OTOMATIS:SELESAI -->
 
 ## Posisi terakhir
 
-- **Sampel selesai** (2026-12-05): `00-001` (*Pembuka Kitab, Pengertian Ashl, dan Far'*), `00-003` (*Hukum yang Tujuh: Wajib dan Sunnah*), dan `syarah/00/kitab.json` (`kn`, `id`, `intro`, `bg`; `ks`/`ms`/`lt` menyusul).
-- Semua sampel lulus `cek_mutu.py` (`TOTAL ISSUES: 0`) dan `build.py` tanpa GALAT (`dist/Syarh-al-Waraqat.html`).
-- **Berhenti di sini**: menunggu review dan persetujuan Udox atas gaya, kedalaman, format, SVG, dan `AMBANG` sebelum lanjut ke sisa Bab 0 (`00-002`, `00-004`–`00-008`, lalu `ks`/`ms`/`lt` di `00/kitab.json`).
+- **SELESAI 100%** (2026-12-05): seluruh **16 bab (Bab 0–15)**, **46 bahasan** (`00-001` s.d. `15-002`), dan **16 `kitab.json` lengkap** (`intro`, `bg`, `ks`, `ms`, `lt`) telah rampung.
+- Seluruh bab lulus `python3 cek_mutu.py N --lengkap` (`N = 0..15`) dengan **`TOTAL ISSUES: 0`**, lulus pemeriksaan lintas kitab `python3 cek_mutu.py 00-001..15-002` dengan **`TOTAL ISSUES: 0`**, seluruh SVG bab dan bahasan organik/ilustratif (0 kotak), dan `python3 build.py` selesai tanpa galat (`dist/Syarh-al-Waraqat.html`, 1,87 MB).
 
 ## Keputusan Udox
 
@@ -20,7 +19,8 @@ _Diperbarui build.py, 2026-12-05 14:05 WIB_
 - Struktur per bahasan: teks Arab berharakat, terjemah, mufradat/istilah, penjelasan, kaidah, dalil, contoh dan terapan (**harus banyak**), miskonsepsi, catatan khilaf.
 - Per bab: pengantar dan tujuan, bagan, ringkasan, rekap miskonsepsi, latihan.
 - Tampilan/gaya UI sama dengan kitab lain dalam seri (pembaca Kitabuna). Tema: biru dongker + kuningan (bisa diganti bila Udox mau).
-- Dikerjakan Gemini; alat dari proyek 'Uqud al-Lujjain, disesuaikan.
+- Bagian **Mufradat dan Istilah** di `template.html` dibuat **default terlipat** (`<details class="mfd">` tanpa atribut `open`) atas permintaan Udox (2026-12-05).
+- Sampel disetujui Udox (2026-12-05) dan seluruh kitab dirampungkan sampai tuntas.
 
 ## Istilah baku
 
@@ -32,24 +32,54 @@ _Diperbarui build.py, 2026-12-05 14:05 WIB_
 | الْوَاجِبُ / الْمَنْدُوْبُ / الْمُبَاحُ / الْمَحْظُوْرُ / الْمَكْرُوْهُ | wajib / sunnah (mandub) / mubah / haram (mahzhur) / makruh |
 | الصَّحِيْحُ / الْبَاطِلُ | sah / batal |
 | الْحُكْمُ التَّكْلِيْفِيُّ / الْحُكْمُ الْوَضْعِيُّ | hukum taklifi / hukum wadh'i |
-| الْجُزْئِيَّاتُ | juz'iyyat (rincian-rincian khusus) |
-| الْعَفْوُ | ampunan (al-'afwu) |
-| الْعِلْمُ / الظَّنُّ / الشَّكُّ / الْجَهْلُ | ilmu (yakin) / zhann (dugaan kuat) / syakk (ragu) / jahl (tidak tahu) |
-| الْعَامُّ / الْخَاصُّ / التَّخْصِيْصُ | 'amm / khash / takhshish |
-| الْمُجْمَلُ / الْمُبَيَّنُ / الظَّاهِرُ / الْمُؤَوَّلُ | mujmal / mubayyan / zhahir / mu'awwal |
-| النَّسْخُ | naskh |
-| الْإِجْمَاعُ / الْقِيَاسُ / الِاسْتِصْحَابُ | ijma' / qiyas / istishhab |
+| النُّفُوْذُ / الْاِعْتِدَادُ / الْاِمْتِثَالُ | nufudz (berlakunya akibat hukum) / i'tidad (pengakuan syariat) / imtitsal (kepatuhan) |
+| الْجُزْئِيَّاتُ / الْعَفْوُ | juz'iyyat (rincian-rincian khusus) / ampunan (al-'afwu) |
+| الْعِلْمُ / الظَّنُّ / الشَّكُّ / الْوَهْمُ / الْجَهْلُ | ilmu (yakin) / zhann (dugaan kuat) / syakk (ragu) / wahm (dugaan lemah) / jahl (tidak tahu: basith & murakkab) |
+| الْعِلْمُ الضَّرُوْرِيُّ / الْمُكْتَسَبُ | ilmu dharuri (serta-merta) / ilmu muktasab (hasil usaha nalar) |
+| النَّظَرُ / الْاِسْتِدْلَالُ / الدَّلِيْلُ | nazhar (penalaran) / istidlal (pencarian dalil) / dalil (ijmali & tafshili) |
+| الْكَلَامُ / الْحَقِيْقَةُ / الْمَجَازُ | kalam / hakikat (lughawiyyah, syar'iyyah, 'urfiyyah) / majaz (ziyadah, nuqshan, naql, isti'arah) |
+| الْأَمْرُ / النَّهْيُ / الصِّيْغَةُ / الْقَرِيْنَةُ | perintah (amr) / larangan (nahy) / shighat / qarinah |
+| التَّكْرَارُ / الْمَرَّةُ / الْفَوْرُ / التَّرَاخِيْ | tikrar (pengulangan) / marrah (sekali) / faur (segera) / tarakhi (longgar waktu) |
+| الْإِجْزَاءُ / الْعُهْدَةُ / الْفَسَادُ | ijza' (menggugurkan kewajiban) / 'uhdah (tanggungan) / fasad (rusak/batal) |
+| الْعَامُّ / الْخَاصُّ / التَّخْصِيْصُ / الْاِسْتِثْنَاءُ | 'amm / khash / takhshish (muttashil & munfashil) / istitsna' (pengecualian) |
+| الْمُطْلَقُ / الْمُقَيَّدُ / وَاقِعَةُ عَيْنٍ | muthlaq / muqayyad / waqi'at 'ain (kasus perseorangan) |
+| الْمُجْمَلُ / الْمُبَيَّنُ / الْبَيَانُ / النَّصُّ / الظَّاهِرُ / الْمُؤَوَّلُ | mujmal / mubayyan / bayan / nash / zhahir / mu'awwal (zhahir bid-dalil) |
+| الْأَفْعَالُ / الْإِقْرَارُ / الْقُرْبَةُ / الْجِبِلِّيَّةُ | perbuatan Nabi ﷺ (af'al) / persetujuan diam (iqrar) / qurbah / jibilli |
+| النَّسْخُ / النَّاسِخُ / الْمَنْسُوْخُ / الرَّسْمُ | naskh / nasikh / mansukh / rasm (tilawah) |
+| التَّعَارُضُ / الْجَمْعُ / التَّرْجِيْحُ / التَّوَقُّفُ | ta'arud / al-jam' (kompromi) / tarjih (penguatan) / tawaqquf (penangguhan) |
+| الْإِجْمَاعُ / انْقِرَاضُ الْعَصْرِ / الْإِجْمَاعُ السُّكُوْتِيُّ | ijma' / inqiradh al-'ashr / ijma' sukuti |
+| قَوْلُ الصَّحَابِيِّ / الْقَوْلُ الْجَدِيْدُ / الْقَدِيْمُ | qaul shahabi / Qaul Jadid / Qaul Qadim |
+| الْخَبَرُ / الْمُتَوَاتِرُ / الْآحَادُ / الْمُسْنَدُ / الْمُرْسَلُ / الْعَنْعَنَةُ | khabar / mutawatir / ahad / musnad / mursal / 'an'anah (mu'an'an) |
+| الْقِيَاسُ / الْعِلَّةُ / الْاِطِّرَادُ / النَّقْضُ | qiyas ('illah, dalalah, syabah) / 'illah / iththirad (konsistensi) / naqdh |
+| الْحَظْرُ / الْإِبَاحَةُ / الِاسْتِصْحَابُ / الْعَدَمُ الْأَصْلِيُّ | hazhr / ibahah / istishhab / al-'adam al-ashli (bara'ah ashliyyah) |
+| تَرْتِيْبُ الْأَدِلَّةِ / النُّطْقُ / الْجَلِيُّ / الْخَفِيُّ | tartib al-adillah / nuthq (nash langsung) / jali / khafi |
+| الْمُفْتِيْ / الْمُسْتَفْتِيْ / التَّقْلِيْدُ / الْاِجْتِهَادُ | mufti / mustafti / taqlid / ijtihad (mushawwibah & mukhaththi'ah) |
 
 ## Catatan antar-sesi
 
 - Sumber: OpenITI `0864IbnAhmadJalalDinMahalli.SharhWaraqatFiUsulFiqh.Shamela0021547-ara1` (versi "clean": paratext muhaqqiq sudah dibuang) dan matan `0478ImamHaramaynJuwayni.Waraqat.Shamela0006297-ara1`. Nomor halaman = cetakan Jami'ah al-Quds 1999 (hlm. 65–227).
 - Pembagian bahasan di `sumber/parse.py` (`KITAB`). Jangan diubah setelah ada bahasan yang disyarah tanpa izin Udox.
-- Tebakan matan: cakupan ±92% kata matan; batas sering meleset (lihat PANDUAN §3.2).
-- Jejak pembersihan sumber: "..." dari Shamela dibuang. Kalimat yang terasa terpotong dicatat di sini bila ditemukan.
-- Catatan sumber `00-001` (`mkor`): (1) riwayat matan al-Mahalli memakai `يُبْنَى` ("مَا يُبْنَى عَلَيْهِ غَيْرُهُ"), sedangkan matan rujukan memakai `بُنِيَ`; (2) ejaan hamzah di sumber tertulis `جُزْئَيْنِ` vs matan rujukan `جُزْأَيْنِ`; (3) kata `وَالْفِقْهُ` di ujung matan rujukan `00-001` sebenarnya pembuka matan `00-002` (catatan saat menggarap `00-002`: kata `وَالْفِقْهُ` di awal `00-002` adalah matan meski tidak muncul di matan rujukan `00-002`, nanti dicatat di `mkor` `00-002`).
-- Catatan sumber `00-003` (`kor`): salah ketik sumber `جزيئات` (hamzah setelah ya') diperbaiki menjadi `جُزْئِيَّاتِ` (`جزئيات`).
+- **Ringkasan koreksi salah ketik sumber (`kor`, 6 bahasan)**:
+  - `00-003`: `"جزيئات": "جزئيات"` (`جُزْئِيَّاتِ`).
+  - `01-003`: `"شيىء": "شيء"` (QS. Asy-Syura: 11).
+  - `04-001`: `"الذينءامنوا": "الذين آمنوا"` (QS. al-'Ashr: 3).
+  - `05-002`: `"لأن": "لأنه"` (`لِأَنَّهُ الْمَعْنَى الْحَقِيْقِيُّ`).
+  - `06-001`: `"علىالاختصاص": "على الاختصاص"` (spasi hilang).
+  - `15-001`: `"بناءا": "بناء"` (`بِنَاءً`).
+- **Catatan naskah khusus tanpa `kor` global** (dipertahankan utuh di `mt`, dijelaskan transparan di `tr`/`ex`/`fn`):
+  - `08-001` ¶6: sumber Shamela tertulis `ثم الذي يلونهم` (tunggal), dicatat lafaz *Shahihain* `الَّذِيْنَ` di `fn` #2.
+  - `08-002` ¶6: tahrif cetak sumber `ومن جملته الوطء فيما فوق الإزار` (maksud ilmiah: *ghair al-wath' fima tahta al-izar*) — dipertahankan di `mt` agar tidak mengganti kata `الوطء`/`فوق` di ¶4–5, dijelaskan transparan di `tr` dan `ex`.
+  - `11-002` ¶4: `بدليل يقول به القياس` dibaca `الْقَيَّاسُ` (ahli qiyas, varian naskah `القائس`), dijelaskan di `mf` dan `ex`.
+  - `15-002` ¶4: memuat khatimah dan kolofon penyalin naskah (9 Shafar 1120 H), diberi catatan filologis di `ex`.
+- **Perbedaan matan & batas rujukan (`mkor`)**: seluruh penandaan `<span class="m">` telah diperiksa manual kata demi kata pada 46 bahasan; perbedaan riwayat matan versi al-Mahalli vs matan rujukan Shamela 6297 (serta batas judul/kata lintas bahasan yang meleset di matan rujukan) didokumentasikan rinci di `mkor` masing-masing bahasan.
+- **Takhrij (`fn` = 34 entri) dan Catatan Takhrij (`tk`, 4 bahasan)**:
+  - `04-002`: hadits *mursal* al-Hasan tentang *syuf'ah* tetangga (`df`) + `tk` lengkap.
+  - `08-003`: tambahan Ibnu Majah *illa ma ghalaba 'ala rihihi...* jalur Risydin bin Sa'd (`df`) + `tk` lengkap (hukumnya tetap qath'i lewat ijma').
+  - `09-002`: hadits *ashhabi kan-nujum* (`df`) + `tk` lengkap (selaras jawaban al-Mahalli *wa ujiba bi dha'fihi*).
+  - `15-002`: hadits pahala mujtahid (`sh`, *muttafaq 'alaih*) + `tk` mengenai *riwayah bi al-ma'na* di matan dan susunan hafalan al-Mahalli.
 
 ## Log
 
 - 2026-12-05: Alat dibuat (parse, ambil, cek_mutu, build, template, style, PANDUAN, AGENTS, PROMPT-GEMINI). 16 bab, 46 bahasan, 21.470 huruf Arab.
-- 2026-12-05: Sampel selesai (`00-001`, `00-003`, dan `syarah/00/kitab.json` tahap awal: `intro` + `bg`). Lulus `cek_mutu.py` (0 issues) dan `build.py` (0 galat). Menunggu review Udox.
+- 2026-12-05: Sampel selesai (`00-001`, `00-003`, dan `syarah/00/kitab.json` tahap awal: `intro` + `bg`), lulus `cek_mutu.py` (0 issues) dan `build.py` (0 galat), di-push (`e03e2ba`).
+- 2026-12-05: Sampel disetujui Udox; `template.html` diubah agar Mufradat dan Istilah default terlipat. Seluruh sisa kitab (44 bahasan + 16 `kitab.json` lengkap untuk Bab 0–15) dirampungkan, lulus `cek_mutu.py N --lengkap` (Bab 0–15) dan `cek_mutu.py 00-001..15-002` dengan **`TOTAL ISSUES: 0`**, dibuild ulang (`dist/Syarh-al-Waraqat.html`, 1,87 MB, 46/46 bahasan, 34 takhrij).

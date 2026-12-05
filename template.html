@@ -248,7 +248,7 @@ function render(i,push){
       `<h1 class="ttl">${esc(uTitle(u))}</h1>`+
       `<div class="meta">${u.jn&&JN[u.jn]?`<span class="b-jn">${esc(JN[u.jn])}</span>`:''}${u.pg?`<span>${esc(pgTxt(u.pg))}</span>`:''}</div>`+
       renderMatanTr(u)+
-      (u.mf?part('p-mf','Mufradat dan Istilah',`<details class="mfd" open><summary><span>Lafaz dan istilah kunci</span><small>${u.mfn||''} lafaz</small></summary><div class="tbl mft">${u.mf}</div></details>`):'')+
+      (u.mf?part('p-mf','Mufradat dan Istilah',`<details class="mfd"><summary><span>Lafaz dan istilah kunci</span><small>${u.mfn||''} lafaz</small></summary><div class="tbl mft">${u.mf}</div></details>`):'')+
       pr('p-ex','Penjelasan',u.ex)+
       pr('p-kd','Kaidah',u.kd)+
       pr('p-dl','Dalil',u.dl)+
