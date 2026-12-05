@@ -1,7 +1,7 @@
 # PROGRES Syarh al-Waraqat
 
 <!-- OTOMATIS:MULAI -->
-_Diperbarui build.py, 2026-12-05 17:40 WIB_
+_Diperbarui build.py, 2026-12-05 17:50 WIB_
 
 - Bahasan berterjemah: **46 / 46** · bersyarah: **46**
 - Takhrij tercatat: 34
@@ -84,3 +84,4 @@ _Diperbarui build.py, 2026-12-05 17:40 WIB_
 - 2026-12-05: Sampel selesai (`00-001`, `00-003`, dan `syarah/00/kitab.json` tahap awal: `intro` + `bg`), lulus `cek_mutu.py` (0 issues) dan `build.py` (0 galat), di-push (`e03e2ba`).
 - 2026-12-05: Sampel disetujui Udox; `template.html` diubah agar Mufradat dan Istilah default terlipat. Seluruh sisa kitab (44 bahasan + 16 `kitab.json` lengkap untuk Bab 0–15) dirampungkan, lulus `cek_mutu.py N --lengkap` (Bab 0–15) dan `cek_mutu.py 00-001..15-002` dengan **`TOTAL ISSUES: 0`**, dibuild ulang (`dist/Syarh-al-Waraqat.html`, 1,87 MB, 46/46 bahasan, 34 takhrij).
 - 2026-12-05: Audit SVG (Claude): 62 SVG dicek di lebar ponsel; 22 dibetulkan (teks keluar bingkai, garis menabrak teks, teks terpotong bentuk). Dirombak: 00-001 (pohon), 08-003 (Venn), 13-001 (tangga), 13/kitab (piramida). Alat baru `cek_svg.py`.
+- 2026-12-05: Peningkatan ilustrasi (Claude): 17 SVG berpola elips+cabang diganti metafora (jalan berliku, corong, jejak kaki & mata, jam pasir, tiang penunjuk jalan, meja bundar, mata air, pintu & jangkar, lentera, prisma, saringan, jembatan/kalender/timbangan/rambu, stempel, guru-kitab-murid, jembatan batu vs tali, fajar bi'tsah, cermin).
